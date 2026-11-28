@@ -1,0 +1,9 @@
+{
+  "name": "Mwm.Motion.DOTween.Editor",
+  "references": [
+    "Mwm.Motion.DOTween"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

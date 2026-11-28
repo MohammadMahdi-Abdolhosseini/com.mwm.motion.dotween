@@ -1,0 +1,10 @@
+{
+  "name": "Mwm.Motion.DOTween",
+  "references": [
+    "Mwm.Tick",
+    "Mwm.Tick.Unity",
+    "DOTween.Modules",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ]
+}
