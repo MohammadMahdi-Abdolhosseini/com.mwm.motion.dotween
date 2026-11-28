@@ -1,7 +1,7 @@
 {
   "name": "Mwm.Motion.DOTween.Editor",
   "references": [
-    "Mwm.Motion.DOTween"
+    "Mwm.Motion.DOTween", "Mwm.Tick"
   ],
   "includePlatforms": [
     "Editor"

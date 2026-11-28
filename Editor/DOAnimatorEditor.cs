@@ -1,50 +1,23 @@
 using UnityEditor;
-using UnityEngine;
+using UnityEngine.UIElements;
 
-[CustomEditor(typeof(DORippleAnimator))]
-public class DOAnimatorEditor : Editor
+namespace Mwm.Motion.DOTween.Inspectors
 {
-    public override void OnInspectorGUI()
+    [CustomEditor(typeof(DORippleAnimator))]
+    [CanEditMultipleObjects]
+    internal sealed class DOAnimatorEditor : ComponentInspector
     {
-        base.OnInspectorGUI();
-        DORippleAnimator doAnimator = (DORippleAnimator)target;
-        EditorGUILayout.Space();
+        protected override string Title => "Ripple Tween";
 
-        if (Application.isPlaying)
+        protected override void AddActions(VisualElement root)
         {
-            GUILayout.BeginVertical("box");
-            GUILayout.Label("Ripple Effects", EditorStyles.boldLabel);
-
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("In"))
-            {
-                doAnimator.PlayRippleInEffect();
-            }
-            if (GUILayout.Button("Out"))
-            {
-                doAnimator.PlayRippleOutEffect();
-            }
-            if (GUILayout.Button("Pulse"))
-            {
-                doAnimator.PlayRipplePulseEffect();
-            }
-            GUILayout.EndHorizontal();
-            GUILayout.EndVertical();
-
-            GUILayout.BeginVertical("box");
-            GUILayout.Label("Fade Ripple Effects", EditorStyles.boldLabel);
-
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("In"))
-            {
-                doAnimator.PlayFadeInRippleEffect();
-            }
-            if (GUILayout.Button("Out"))
-            {
-                doAnimator.PlayFadeOutRippleEffect();
-            }
-            GUILayout.EndHorizontal();
-            GUILayout.EndVertical();
+            if (targets.Length != 1) return;
+            var component = (DORippleAnimator)target;
+            AddAction(root, "Ripple In", () => component.PlayRippleInEffect());
+            AddAction(root, "Ripple Out", () => component.PlayRippleOutEffect());
+            AddAction(root, "Pulse", () => component.PlayRipplePulseEffect());
+            AddAction(root, "Fade Ripple In", () => component.PlayFadeInRippleEffect());
+            AddAction(root, "Fade Ripple Out", () => component.PlayFadeOutRippleEffect());
         }
     }
 }
