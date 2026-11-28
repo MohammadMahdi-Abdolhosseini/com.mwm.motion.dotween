@@ -27,7 +27,6 @@ public class CounterUI : MonoBehaviour
         if (currentCount == endValue) duration = 0.1f;
 
         countTween?.Kill(); // Stop any active animation
-        StopAllCoroutines(); // Prevent multiple audio loops
         CancelInvoke(nameof(PlayCountUpSFX)); // Stop previous random sounds
 
         int startValue = currentCount;
