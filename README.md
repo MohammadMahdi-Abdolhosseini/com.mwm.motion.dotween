@@ -4,9 +4,9 @@ Unity 6000.0 or newer. Install the package from disk by selecting its package.js
 
 Install com.mwm.tick 0.3.0, uGUI 2.0, and DOTween with its UI and Sprite modules. Enable DOTween assembly definition generation and confirm the modules assembly is named DOTween.Modules. The axis loops and ToggleAnimator use GameTick at every fixed step and unregister when disabled. Assign a FixedTickDriver to override GameTick with a scene-local scheduler. Existing assignments continue to work. CounterUI uses the TextMeshPro assembly supplied by uGUI. Keep RTLTMPro-specific loading visuals in the game and connect them through com.mwm.scene if needed.
 
-## Existing games
+## Migration notes
 
-The extracted scripts retain Deckfleet script GUIDs where available. Remove the corresponding legacy source files and their metas in the same migration that installs the package. Keep serialized fields and prefab overrides when moving existing components. Back up the game and check references before saving migrated assets.
+The package preserves script GUIDs where available. When replacing existing components, remove duplicate source files and their metas in the same migration. Keep serialized fields and prefab overrides when moving components. Back up the project and check references before saving migrated assets.
 
 Before replacing DOVibratorUI, record its step and end particle and sound settings. Reconnect those actions to On Step and On End through game-owned listeners. These events replace the legacy particle and audio manager calls.
 
