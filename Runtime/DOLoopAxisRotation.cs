@@ -4,7 +4,9 @@ using DG.Tweening;
 
 public class DOLoopAxisRotation : MonoBehaviour, ITickable
 {
-    [SerializeField] private FixedTickDriver tickDriver;
+    [SerializeField, Tooltip("Optional scene-local override. Uses GameTick when unassigned.")]
+    private FixedTickDriver tickDriver;
+    private TickScheduler registeredScheduler;
 
     [Header("X Axis Rotation")]
     public bool rotateX = true;
@@ -46,20 +48,28 @@ public class DOLoopAxisRotation : MonoBehaviour, ITickable
         StartYRot();
         StartZRot();
 
-        tickDriver?.Scheduler.Register(this);
-
         isInitialized = true;
+        if (isActiveAndEnabled) RegisterTick();
     }
 
     private void OnEnable()
     {
         if (!isInitialized) return;
-        tickDriver?.Scheduler.Register(this);
+        RegisterTick();
     }
 
-    private void OnDestroy()
+    private void RegisterTick()
     {
-        tickDriver?.Scheduler.Unregister(this);
+        registeredScheduler = tickDriver ? tickDriver.Scheduler : null;
+        if (registeredScheduler != null) registeredScheduler.Register(this);
+        else GameTick.Register(this, priority: TickPriority.Critical);
+    }
+
+    private void OnDisable()
+    {
+        if (registeredScheduler != null) registeredScheduler.Unregister(this);
+        else GameTick.Unregister(this);
+        registeredScheduler = null;
     }
 
     private void StartXRot()

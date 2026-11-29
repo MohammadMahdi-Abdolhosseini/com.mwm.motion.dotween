@@ -8,6 +8,5 @@ namespace Mwm.Motion.DOTween.Inspectors
     internal sealed class DOLoopAxisPositionEditor : ComponentInspector
     {
         protected override string Title => "Position Loop";
-        protected override string[] RequiredReferences => new[] { "tickDriver" };
     }
 }

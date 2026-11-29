@@ -8,6 +8,5 @@ namespace Mwm.Motion.DOTween.Inspectors
     internal sealed class DOLoopAxisScaleEditor : ComponentInspector
     {
         protected override string Title => "Scale Loop";
-        protected override string[] RequiredReferences => new[] { "tickDriver" };
     }
 }

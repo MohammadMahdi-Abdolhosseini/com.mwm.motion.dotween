@@ -8,7 +8,6 @@ namespace Mwm.Motion.DOTween.Inspectors
     internal sealed class ToggleAnimatorEditor : ComponentInspector
     {
         protected override string Title => "Toggle Animator";
-        protected override string[] RequiredReferences => new[] { "tickDriver" };
 
         protected override void AddActions(VisualElement root)
         {

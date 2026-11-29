@@ -2,7 +2,7 @@
 
 Unity 6000.0 or newer. Install the package from disk by selecting its package.json.
 
-Install com.mwm.tick 0.1.2, uGUI 2.0, and DOTween with its UI and Sprite modules. Enable DOTween assembly definition generation and confirm the modules assembly is named DOTween.Modules. Add a FixedTickDriver to the scene and assign it on the axis loops and ToggleAnimator. CounterUI uses the TextMeshPro assembly supplied by uGUI. Keep RTLTMPro-specific loading visuals in the game and connect them through com.mwm.scene if needed.
+Install com.mwm.tick 0.3.0, uGUI 2.0, and DOTween with its UI and Sprite modules. Enable DOTween assembly definition generation and confirm the modules assembly is named DOTween.Modules. The axis loops and ToggleAnimator use GameTick at every fixed step and unregister when disabled. Assign a FixedTickDriver to override GameTick with a scene-local scheduler. Existing assignments continue to work. CounterUI uses the TextMeshPro assembly supplied by uGUI. Keep RTLTMPro-specific loading visuals in the game and connect them through com.mwm.scene if needed.
 
 ## Existing games
 

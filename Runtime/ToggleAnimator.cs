@@ -7,7 +7,9 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public class ToggleAnimator : MonoBehaviour, ITickable
 {
-    [SerializeField] private FixedTickDriver tickDriver;
+    [SerializeField, Tooltip("Optional scene-local override. Uses GameTick when unassigned.")]
+    private FixedTickDriver tickDriver;
+    private TickScheduler registeredScheduler;
 
     public bool IsActive => gameObject.activeInHierarchy;
 
@@ -41,13 +43,17 @@ public class ToggleAnimator : MonoBehaviour, ITickable
     private void OnEnable()
     {
         UpdateActiveTargetsImmediate();
-        tickDriver?.Scheduler.Register(this);
+        registeredScheduler = tickDriver ? tickDriver.Scheduler : null;
+        if (registeredScheduler != null) registeredScheduler.Register(this);
+        else GameTick.Register(this, priority: TickPriority.Critical);
 
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
-        tickDriver?.Scheduler.Unregister(this);
+        if (registeredScheduler != null) registeredScheduler.Unregister(this);
+        else GameTick.Unregister(this);
+        registeredScheduler = null;
     }
 
     private void OnValidate()
