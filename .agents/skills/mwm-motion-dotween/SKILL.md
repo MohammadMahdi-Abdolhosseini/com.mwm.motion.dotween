@@ -1,24 +1,25 @@
 ---
 name: mwm-motion-dotween
-description: Use when using com.mwm.motion.dotween for Unity DOTween UI feedback, axis animation, counters, or scrolling.
+description: Use when wiring DOTween-powered Unity UI feedback, animation loops, counters, or scrolling.
 ---
 
-# MWM motion dotween
+# MWM DOTween Motion
 
-## Implementations
+## How to use
 
-Use the declared Tick and uGUI dependencies. Enable DOTween UI and Sprite modules and generate `DOTween.Modules`. Configure the component, then wire its sound and feedback events to game-owned listeners.
+Install MWM Tick, uGUI, and DOTween with its UI and Sprite modules. Enable DOTween asmdef generation and confirm `DOTween.Modules` exists before resolving this package. Axis loops and `ToggleAnimator` use `GameTick` by default and accept a scene-local `FixedTickDriver`.
+
+## Implementation
+
+- Keep the numeric value in game state and call `CounterUI.CountTo` to animate the label. Call `ResetCounter` when rebinding a reused HUD to an initial value.
+- Wire **On Count Step**, **On Count End**, and **Play Sound** to game-owned audio and particle listeners as needed. For vibration effects, reconnect former callbacks through **On Step** and **On End**.
 
 ## Best practices
 
-Preserve GUIDs and overrides when replacing copied scripts. Map the legacy counter and vibration audio/particle calls to events. Inspect whether active tweens can outlive a disabled or pooled component.
+Treat tweens as presentation. Save or award the gameplay result independently of intermediate counter steps. Reset transforms or visual state a pool expects on reuse. Before replacing scripts that preserve MonoScript GUIDs, record existing scene events and remove duplicate scripts and metas together.
 
-## Verify the integration
+## Verify
 
-Disable and reopen a counter mid-animation and compare its base transform and feedback with the legacy UI.
+Exercise rapid counter changes, repeated menu input, and closing or pooling a view during feedback. Confirm late callbacks cannot update a view that has been rebound.
 
-## Use cases
-
-Animate a UI button’s feedback on interaction. Present changing scores through a counter or animate a scrolling list.
-
-For complete setup and dependency details, read README.md and package.json from the installed package or its matching Git tag. Check the project manifest and lockfile for the revision actually in use.
+For exact dependencies and supported versions, check the installed package's README and package.json and match them to the project's manifest and lockfile.
