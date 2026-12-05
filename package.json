@@ -1,6 +1,6 @@
 {
   "name": "com.mwm.motion.dotween",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "displayName": "MWM DOTween Motion",
   "description": "DOTween components and reusable UI motion.",
   "unity": "6000.0",

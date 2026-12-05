@@ -15,3 +15,9 @@ Wire the Play Sound events on UIButtonZoomAnimator, DORippleAnimator, and Counte
 ## Verification
 
 Compiled Editor and Windows player source configurations against Unity 6000.0.25f1 and 6000.4.11f1 assemblies. Runtime and game migration checks are pending.
+
+## Adoption guide
+
+Keep counters and feedback effects tied to game-owned results. Use `ResetCounter` when rebinding a reused HUD and reconnect sound and particle feedback through the component events.
+
+See the [package skill](.agents/skills/mwm-motion-dotween/SKILL.md) for implementation, migration, and verification guidance.
